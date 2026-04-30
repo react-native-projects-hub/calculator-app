@@ -1,50 +1,130 @@
-# Welcome to your Expo app 👋
+# Calculator App — React Native + Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Una calculadora completamente funcional construida con **React Native** y **Expo**, enfocada en arquitectura limpia, hooks personalizados y composición de componentes.
 
-## Get started
+---
 
-1. Install dependencies
+## Capturas de pantalla
 
-   ```bash
-   npm install
-   ```
+<img src="assets/screenshots/2.jpeg" width="200" />
+<img src="assets/screenshots/1.jpeg" width="200" />
 
-2. Start the app
 
-   ```bash
-   npx expo start
-   ```
+---
+## Qué hace la app
 
-In the output, you'll find options to open the app in a
+Calculadora con tema oscuro que incluye las siguientes funcionalidades:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Operaciones básicas** — suma, resta, multiplicación y división
+- **Botones utilitarios** — limpiar (`C`), cambiar signo (`+/-`), borrar último dígito (`del`)
+- **Pantalla en tiempo real** — muestra la fórmula actual y el resultado al mismo tiempo
+- **Manejo de casos extremos** — evita decimales duplicados, elimina ceros al inicio, muestra `Sin definir` al dividir por cero
+- **Retroalimentación háptica** — vibración en cada pulsación de botón con `expo-haptics`
+- **Pulido en Android** — el color de la barra de navegación coincide con el tema oscuro
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Conceptos practicados
 
-When you're ready, run:
+### Arquitectura
 
-```bash
-npm run reset-project
+| Concepto | Dónde |
+|---|---|
+| **Custom Hook** | `hooks/useCalculator.tsx` encapsula todo el estado y la lógica |
+| **Composición de componentes** | Componentes reutilizables: `CalculatorButton` y `ThemeText` |
+| **Separación de responsabilidades** | La capa de UI está desacoplada de la lógica de negocio |
+| **TypeScript** | Completamente tipado: interfaces, enums y props tipadas |
+
+### React / React Native
+
+| Concepto | Detalle |
+|---|---|
+| `useState` | Controla la fórmula, el número actual y el número anterior |
+| `useRef` | Guarda la última operación sin disparar re-renders |
+| `useEffect` | Reacciona a cambios de número/fórmula para actualizar el display secundario |
+| `Pressable` | Botón accesible con retroalimentación visual al presionar |
+| `StyleSheet.create()` | Creación optimizada de objetos de estilos |
+| Código específico por plataforma | Color de barra de navegación solo en Android con `expo-navigation-bar` |
+| Manejo de área segura | El layout respeta muescas y la UI del sistema |
+
+### Navegación (Expo Router)
+
+Este proyecto usa **Expo Router** con enrutamiento basado en archivos (similar a Next.js):
+
+```
+app/
+├── _layout.tsx   ← Layout raíz: estilos globales + StatusBar
+└── index.tsx     ← Pantalla principal de la calculadora
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Estilos
 
-## Learn more
+- Tema oscuro con fondo negro, botones grises y acento naranja
+- Colores centralizados en `constants/theme.ts`
+- Tipografía monoespaciada para los números
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Estructura del proyecto
 
-## Join the community
+```
+calculator-app/
+├── app/
+│   ├── _layout.tsx          # Layout raíz
+│   └── index.tsx            # Pantalla de la calculadora
+├── components/
+│   ├── CalculatorButton.tsx # Botón con hápticos
+│   └── ThemeText.tsx        # Variantes de tipografía (h1, h2)
+├── hooks/
+│   └── useCalculator.tsx    # Toda la lógica de la calculadora
+├── constants/
+│   └── theme.ts             # Colores y fuentes
+├── styles/
+│   └── global-styles.ts     # StyleSheet global
+└── assets/                  # Íconos y splash screen
+```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Stack tecnológico
+
+| Herramienta | Versión |
+|---|---|
+| React Native | 0.81.5 |
+| Expo | ~54.0.33 |
+| Expo Router | ~6.0.23 |
+| React | 19.1.0 |
+| TypeScript | ~5.9.2 |
+| expo-haptics | ~15.0.8 |
+
+---
+
+## Cómo correrlo
+
+### Requisitos previos
+
+- [Node.js](https://nodejs.org/) 18+
+- [Expo Go](https://expo.dev/go) en tu celular, **o** un emulador de Android/iOS
+
+### Pasos
+
+```bash
+# 1. Clonar el repositorio
+git clone <url-del-repo>
+cd calculator-app
+
+# 2. Instalar dependencias
+npm install
+
+# 3. Iniciar el servidor de desarrollo
+npx expo start
+```
+
+Luego presiona:
+- `a` — abrir en emulador Android
+- `i` — abrir en simulador iOS
+- Escanea el código QR con Expo Go desde tu celular
+
+### Correr en dispositivo físico
+
+Asegúrate de que tu celular y computadora estén en la **misma red Wi-Fi**, luego escanea el código QR que aparece en la terminal con la app Expo Go.
